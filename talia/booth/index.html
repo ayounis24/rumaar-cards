@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ركن كرتون تالية 🎀</title>
+<meta property="og:title" content="ركن كرتون تالية 🎀">
+<meta property="og:description" content="اتصور وصورتك هتتحول لرسمة كرتون في برواز عقيقة تالية">
+<meta property="og:image" content="https://talia-aqiqa.onrender.com/preview.png">
+<link href="https://fonts.googleapis.com/css2?family=Lemonada:wght@700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffe3ee;--ink:#6b1f47;--plum:#ff4f8b;--lav:#c9a8f2}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);background-image:radial-gradient(#ffc9dc 2.5px,transparent 3px);background-size:26px 26px;color:var(--ink);font:17px/1.6 Tajawal,system-ui,sans-serif;text-align:center}
+h1{font-family:Lemonada,serif;color:var(--plum);font-size:clamp(30px,9vw,44px);line-height:1.5;margin:18px 16px 0}
+p{margin:4px 16px}
+.wrap{max-width:520px;margin:0 auto;padding:0 16px 40px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;margin-top:12px;border:0;border-radius:999px;background:var(--plum);color:#fff;font:700 19px Tajawal,sans-serif;cursor:pointer;text-decoration:none}
+.btn.alt{background:#fff;color:var(--plum);border:3px solid var(--plum)}
+.btn[hidden],#out[hidden],#busy[hidden]{display:none}
+#out{width:100%;height:auto;margin-top:16px;border-radius:20px;box-shadow:0 8px 0 var(--lav)}
+#busy{margin-top:20px;font-weight:700}
+.note{font-size:14px;opacity:.75;margin-top:14px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>ركن كرتون تالية</h1>
+<p>اتصوّر، وصورتك هتتحول لرسمة كرتون في برواز العقيقة</p>
+<label class="btn" for="cam">صوّرني</label>
+<input id="cam" type="file" accept="image/*" capture="user" hidden>
+<label class="btn alt" for="pick">اختار صورة من الموبايل</label>
+<input id="pick" type="file" accept="image/*" hidden>
+<p id="busy" hidden>بنرسمك… ثانية واحدة</p>
+<canvas id="c" hidden></canvas>
+<img id="out" alt="صورتك كرتون في برواز عقيقة تالية" hidden>
+<button class="btn" id="share" type="button" hidden>ابعتها على الواتساب</button>
+<a class="btn alt" id="save" download="talia-cartoon.png" hidden>احفظ الصورة</a>
+<p class="note">صورتك بتتعمل على موبايلك بس، ومش بتتبعت لأي مكان.</p>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const BOW=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="60 50 200 160"><path d="M160 110 C120 60 70 70 78 110 C70 150 120 160 160 110Z" fill="#ff4f8b"/><path d="M160 110 C200 60 250 70 242 110 C250 150 200 160 160 110Z" fill="#ff4f8b"/><path d="M150 116 L128 186 L146 178 L156 196 L160 120Z M170 116 L192 186 L174 178 L164 196 L160 120Z" fill="#ff6f9f"/><path d="M98 100 C110 88 130 92 146 108 M222 100 C210 88 190 92 174 108" stroke="#fff" stroke-width="3" fill="none" opacity=".6" stroke-linecap="round"/><circle cx="160" cy="110" r="16" fill="#ffe3ee" stroke="#ff4f8b" stroke-width="4"/></svg>`;
+const heart=c=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 50"><path d="M20 50 C-6 22 2 -8 20 8 C38 -8 46 22 20 50Z" fill="${c}"/></svg>`;
+const loadImg=src=>new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=src});
+const svgImg=s=>loadImg("data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s));
+
+function blur(d,w,h,r){const o=new Float32Array(d.length);for(let pass=0;pass<2;pass++){const src=pass?o.slice():Float32Array.from(d);for(let y=0;y<h;y++)for(let x=0;x<w;x++)for(let ch=0;ch<3;ch++){let s=0,n=0;for(let k=-r;k<=r;k++){const xx=pass?x:Math.min(w-1,Math.max(0,x+k)),yy=pass?Math.min(h-1,Math.max(0,y+k)):y;s+=src[(yy*w+xx)*4+ch];n++}o[(y*w+x)*4+ch]=s/n}}return o}
+
+function cartoon(img){
+ const W=720,H=900,c=$("c");c.width=W;c.height=H;const g=c.getContext("2d",{willReadFrequently:true});
+ const s=Math.max(W/img.width,H/img.height),dw=img.width*s,dh=img.height*s;
+ g.drawImage(img,(W-dw)/2,(H-dh)/2,dw,dh);
+ const id=g.getImageData(0,0,W,H),d=id.data;
+ const b=blur(d,W,H,2);
+ const L=new Float32Array(W*H);for(let i=0;i<W*H;i++)L[i]=.299*b[i*4]+.587*b[i*4+1]+.114*b[i*4+2];
+ const q=v=>Math.round(v/255*5)*51;
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+  const i=y*W+x,p=i*4;
+  let r=b[p],gg=b[p+1],bb=b[p+2];const m=(r+gg+bb)/3;
+  r=m+(r-m)*1.35;gg=m+(gg-m)*1.35;bb=m+(bb-m)*1.35;
+  r=q(Math.min(255,Math.max(0,r)))*.88+255*.12;gg=q(Math.min(255,Math.max(0,gg)))*.9+200*.1;bb=q(Math.min(255,Math.max(0,bb)))*.9+225*.1;
+  let e=0;if(x>0&&y>0&&x<W-1&&y<H-1){const gx=-L[i-W-1]-2*L[i-1]-L[i+W-1]+L[i-W+1]+2*L[i+1]+L[i+W+1],gy=-L[i-W-1]-2*L[i-W]-L[i-W+1]+L[i+W-1]+2*L[i+W]+L[i+W+1];e=Math.hypot(gx,gy)}
+  const k=e>70?Math.min(1,(e-70)/60):0;
+  d[p]=r*(1-k)+90*k;d[p+1]=gg*(1-k)+32*k;d[p+2]=bb*(1-k)+64*k;
+ }
+ g.putImageData(id,0,0);return c;
+}
+
+async function frame(photo){
+ const F=document.createElement("canvas");F.width=1080;F.height=1350;const g=F.getContext("2d");
+ g.fillStyle="#ffe3ee";g.fillRect(0,0,1080,1350);g.fillStyle="#ffc9dc";
+ for(let y=20;y<1350;y+=40)for(let x=20;x<1080;x+=40){g.beginPath();g.arc(x,y,4,0,7);g.fill()}
+ const x=90,y=200,w=900,h=1000,r=48;
+ g.save();g.fillStyle="#c9a8f2";g.beginPath();g.roundRect(x+12,y+18,w,h,r);g.fill();
+ g.fillStyle="#fff";g.beginPath();g.roundRect(x-14,y-14,w+28,h+28,r+10);g.fill();
+ g.beginPath();g.roundRect(x,y,w,h,r);g.clip();g.drawImage(photo,x,y,w,h);g.restore();
+ const [bow,h1,h2]=await Promise.all([svgImg(BOW),svgImg(heart("#c9a8f2")),svgImg(heart("#ff7aa5"))]);
+ g.drawImage(bow,390,40,300,240);g.drawImage(h1,60,60,80,100);g.drawImage(h2,940,70,80,100);
+ try{await document.fonts.load("700 80px Lemonada");await document.fonts.load("700 40px Tajawal")}catch(e){}
+ g.direction="rtl";g.textAlign="center";
+ g.fillStyle="#ff4f8b";g.font="700 72px Lemonada, sans-serif";g.fillText("عقيقة تالية",540,1290);
+ g.fillStyle="#6b1f47";g.font="700 34px Tajawal, sans-serif";g.fillText("الجمعة ١٨ ديسمبر ٢٠٢٦",540,1332);
+ return F;
+}
+
+let blobUrl=null,fileOut=null;
+async function go(e){
+ const f=e.target.files&&e.target.files[0];e.target.value="";if(!f)return;
+ $("busy").hidden=false;$("out").hidden=true;
+ await new Promise(r=>setTimeout(r,50));
+ try{
+  const url=URL.createObjectURL(f);const img=await loadImg(url);URL.revokeObjectURL(url);
+  const F=await frame(cartoon(img));
+  const blob=await new Promise(r=>F.toBlob(r,"image/png"));
+  if(blobUrl)URL.revokeObjectURL(blobUrl);blobUrl=URL.createObjectURL(blob);
+  fileOut=new File([blob],"talia-cartoon.png",{type:"image/png"});
+  $("out").src=blobUrl;$("out").hidden=false;$("save").href=blobUrl;$("save").hidden=false;
+  $("share").hidden=!(navigator.canShare&&navigator.canShare({files:[fileOut]}));
+  $("out").scrollIntoView({behavior:"smooth",block:"start"});
+ }catch(err){alert("معلش، الصورة دي ما اشتغلتش. جرّب صورة تانية")}
+ $("busy").hidden=true;
+}
+$("cam").addEventListener("change",go);$("pick").addEventListener("change",go);
+$("share").addEventListener("click",async()=>{try{await navigator.share({files:[fileOut],text:"صورتي في عقيقة تالية 🎀"})}catch(e){}});
+}
+</script>
+</body>
+</html>
