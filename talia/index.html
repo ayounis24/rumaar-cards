@@ -60,7 +60,7 @@ button,input{font:inherit}
 </svg>
 <h1>تالية</h1>
 <p class="mean">من التلاوة، ربنا يجعلها من أهل القرآن</p>
-<p>بابا عمرو بيعزمكم على عقيقتها</p>
+<p>بابا بيعزمكم على عقيقتها</p>
 </header>
 <div class="facts">
 <div class="fact"><b>الجمعة</b><span>١٨ ديسمبر ٢٠٢٦</span></div>
@@ -217,7 +217,7 @@ $("chips").innerHTML=chips.map(c=>`<button type="button">${c}</button>`).join(""
 $("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(b)ask(b.textContent)});
 $("f").addEventListener("submit",e=>{e.preventDefault();const q=$("q").value;$("q").value="";ask(q)});
 
-(async()=>{busy=true;await say("أهلاً أهلاً! أنا تالية، وصلت الدنيا بالسلامة والحمد لله");await say("بابا عمرو عازمكم على عقيقتي يوم الجمعة. اسألوني أي حاجة، ولو هتباركولي ابقوا قولولي جايين ولا لأ");busy=false})();
+(async()=>{busy=true;await say("أهلاً أهلاً! أنا تالية، وصلت الدنيا بالسلامة والحمد لله");await say("بابا عازمكم على عقيقتي يوم الجمعة. اسألوني أي حاجة، ولو هتباركولي ابقوا قولولي جايين ولا لأ");busy=false})();
 }
 </script>
 </body>
