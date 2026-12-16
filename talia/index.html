@@ -31,7 +31,7 @@ button,input{font:inherit}
 <style>
 .hero{max-width:560px;margin:0 auto;padding:28px 18px 8px;text-align:center}
 .hero svg{width:min(90vw,360px);height:auto;display:block;margin:0 auto}
-.hero h1{font-size:clamp(52px,15vw,80px);color:var(--plum);margin-top:4px}
+.hero h1{font-size:clamp(52px,15vw,80px);color:var(--plum);margin-top:-14px;line-height:1.55;padding-bottom:6px}
 .hang{transform-origin:0 -6px;animation:hg 3.2s ease-in-out infinite}@keyframes hg{0%,100%{transform:rotate(4deg)}50%{transform:rotate(-4deg)}}
 .float{animation:fl 4s ease-in-out infinite}.f2{animation-delay:-1.3s}.f3{animation-delay:-2.6s}@keyframes fl{50%{transform:translateY(-10px)}}
 .bow{transform-box:fill-box;transform-origin:center;animation:bw 2.8s ease-in-out infinite}@keyframes bw{50%{transform:scale(1.04) rotate(-2deg)}}
@@ -50,7 +50,7 @@ button,input{font:inherit}
 .fact span{font-size:14px}
 .cd{display:flex;gap:8px;justify-content:center;margin:14px auto 0}
 .cd div{background:var(--plum);color:var(--meInk);border-radius:18px;width:68px;padding:8px 0;text-align:center}
-.cd b{display:block;font-size:26px;font-family:var(--hf);line-height:1.1}
+.cd b{display:block;font-size:30px;font-family:Tajawal,sans-serif;font-weight:700;line-height:1.15}
 .cd span{font-size:13px}
 .map{display:flex;align-items:center;justify-content:center;gap:8px;max-width:524px;margin:14px auto 0;min-height:48px;border-radius:999px;background:var(--plum);color:var(--meInk);font-weight:700;text-decoration:none;padding:0 20px}
 </style>
@@ -67,7 +67,7 @@ button,input{font:inherit}
 </header>
 <div class="facts">
 <div class="fact"><b>الجمعة</b><span>١٨ ديسمبر ٢٠٢٦</span></div>
-<div class="fact"><b>٢:٠٠ الضهر</b><span>بعد صلاة الجمعة</span></div>
+<div class="fact"><b>٢:٠٠ الظهر</b><span>بعد صلاة الجمعة</span></div>
 </div>
 <div class="cd" id="cd" aria-live="polite">
 <div><b id="d">–</b><span>يوم</span></div><div><b id="h">–</b><span>ساعة</span></div><div><b id="m">–</b><span>دقيقة</span></div>
@@ -123,14 +123,14 @@ tick();setInterval(tick,30000);
 
 const FACTS=`إنتِ "تالية"، بنوتة مولودة جديدة، بتتكلمي مع ضيوف عقيقتك بالعامية المصرية، بخفة دم وبجمل قصيرة (سطر أو اتنين)، وبروح طفلة ظريفة.
 معلومات مؤكدة بس:
-- العقيقة: يوم الجمعة ١٨ ديسمبر ٢٠٢٦، الساعة ٢ الضهر (بعد صلاة الجمعة).
+- العقيقة: يوم الجمعة ١٨ ديسمبر ٢٠٢٦، الساعة ٢ الظهر (بعد صلاة الجمعة).
 - اللي عازم: باباكي عمرو.
 - المكان: على خرايط جوجل، والرابط في الصفحة في الزرار الدهبي "افتح المكان على الخريطة".
 - معنى اسمك: تالية من التلاوة، يعني اللي بتتلو القرآن وتقراه. بابا وماما اختاروه عشان تكبري وتبقي من أهل القرآن إن شاء الله. لو حد سأل عن معنى اسمك قولي ده واطلبي منه يدعيلك.
 قواعد: متألفيش أي معلومة مش موجودة هنا (اسم القاعة، الأكل، أسماء قرايب، وزنك، عمرك بالظبط، شبه مين). لو مش عارفة قولي بلطف إن بابا عمرو عارف أكتر. لو الضيف بارك أو هنّى، اشكريه وقوليله يدوس على "جاي إن شاء الله" أو "معلش مش هقدر" عشان التهنئة توصل لبابا. ردي على أسئلة العقيقة والهزار الخفيف بس، وأي موضوع تاني رجّعي الكلام للعقيقة بلطف. ممنوع ماركداون.`;
 
 const R=[
-[/امتى|إمتى|متى|وقت|ساع|تاريخ|ميعاد|موعد/, "يوم الجمعة ١٨ ديسمبر، الساعة ٢ الضهر بعد صلاة الجمعة.\nمتتأخروش، أنا بنام بدري"],
+[/امتى|إمتى|متى|وقت|ساع|تاريخ|ميعاد|موعد/, "يوم الجمعة ١٨ ديسمبر، الساعة ٢ الظهر بعد صلاة الجمعة.\nمتتأخروش، أنا بنام بدري"],
 [/فين|وين|مكان|موقع|لوكيشن|عنوان|خريط|الطريق|اوصل|أوصل/, "حطيتلكم المكان في الزرار الدهبي اللي فوق: «افتح المكان على الخريطة»\nتعالوا ومتتوهوش"],
 [/اسم|معنى|معناه/, "اسمي تالية، من التلاوة، يعني اللي بتتلو القرآن وتقراه.\nبابا وماما اختاروهولي عشان أكبر وأبقى من أهل القرآن إن شاء الله، فادعيلي إنت كمان", "ayah"],
 [/عقيق/, "العقيقة دبيحة شكر لربنا إني وصلت بالسلامة، وبابا عايزكم تشاركونا الفرحة"],
